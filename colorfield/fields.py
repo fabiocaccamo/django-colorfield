@@ -106,7 +106,7 @@ class ColorField(CharField):
                 color = get_image_file_background_color(image_file, self.format)
         return color
 
-    def _update_from_image_field(self, instance, created, *args, **kwargs):
+    def _update_from_image_field(self, instance, created, using, *args, **kwargs):
         if not instance or not instance.pk or not self.image_field:
             return
         # check if the field is a valid ImageField
@@ -132,6 +132,6 @@ class ColorField(CharField):
             setattr(instance, color_field_name, color_field_value)
             # update stored value
             manager = instance.__class__.objects
-            manager.filter(pk=instance.pk).update(
+            manager.using(using).filter(pk=instance.pk).update(
                 **{color_field_name: color_field_value}
             )
