@@ -52,6 +52,7 @@ database_config = {
 
 DATABASES = {
     "default": database_config.get(database_engine),
+    "other": database_config.get(database_engine).copy(),
 }
 
 DEFAULT_AUTO_FIELD = "django.db.models.AutoField"

@@ -25,6 +25,8 @@ from tests.models import (
 
 
 class ColorFieldTestCase(TestCase):
+    databases = {"default", "other"}
+
     def setUp(self):
         self.delete_media()
 
@@ -163,6 +165,17 @@ class ColorFieldTestCase(TestCase):
         # check stored value
         obj_saved = model_class.objects.get(pk=obj.pk)
         self.assertEqual(obj_saved.color, expected_color)
+
+    def test_model_with_image_saved_to_non_default_database(self):
+        default_obj = ColorImageField.objects.create(color="#123456")
+        obj = ColorImageField(pk=default_obj.pk)
+        self.save_image_to_field_from_path(obj.image, "django.png", save=False)
+        obj.save(using="other")
+
+        obj.refresh_from_db(using="other")
+        default_obj.refresh_from_db()
+        self.assertEqual(obj.color, "#082D20")
+        self.assertEqual(default_obj.color, "#123456")
 
     def test_model_with_image_and_format(self):
         model_class = ColorImageFieldAndFormat
