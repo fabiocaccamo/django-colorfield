@@ -99,7 +99,7 @@ class MyModel(models.Model):
     color = ColorField(samples=COLOR_PALETTE)
 
     # restrictive, it is mandatory to choose a color from the palette
-    color = ColorField(choices=COLOR_PALETTE)
+    palette_color = ColorField(choices=COLOR_PALETTE)
 ```
 
 ### Forms
