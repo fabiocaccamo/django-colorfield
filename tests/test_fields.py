@@ -65,6 +65,11 @@ class ColorFieldTestCase(TestCase):
         with self.assertRaises(ImproperlyConfigured):
             ColorField(choices=COLOR_PALETTE, samples=COLOR_PALETTE)
 
+    def test_nullable_choice_is_not_a_color_swatch(self):
+        field = ColorField(null=True, choices=[(None, "No color"), ("#ABCDEF", "Blue")])
+        self.assertIsNone(field.clean(None, None))
+        self.assertEqual(field.formfield().widget.attrs["swatches"], ["#abcdef"])
+
     def test_clean_field_choices(self):
         """
         Checks that supplying a ColorField with the samples kwarg works,

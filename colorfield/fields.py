@@ -59,13 +59,15 @@ class ColorField(CharField):
 
         # change choices to lower case (case-insensitive workaround)
         if self.choices:
-            self.choices = [(k.lower(), *v) for (k, *v) in self.choices]
+            self.choices = [
+                (k.lower() if k is not None else None, *v) for (k, *v) in self.choices
+            ]
 
     def formfield(self, **kwargs):
         palette = []
         if self.choices:
             choices = self.get_choices(include_blank=False)
-            palette = [choice[0] for choice in choices]
+            palette = [choice[0] for choice in choices if choice[0] is not None]
         elif self.samples:
             palette = [choice[0] for choice in self.samples]
         kwargs["widget"] = ColorWidget(
